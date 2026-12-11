@@ -1,0 +1,12 @@
+{
+  "name": "yazdi-ycca-apca-lab",
+  "version": "5.5.0",
+  "private": true,
+  "description": "Yazdi-YCCA-APCA-Lab + NLC v5.5 — Universal Skill Learning, Experience-Based Improvement, and Scientific Benchmark Lab (flat browser-only app).",
+  "scripts": {
+    "dev": "node server.mjs",
+    "start": "node server.mjs",
+    "build": "node -e \"const fs=require('fs'),cp=require('child_process'); for(const f of ['index.html','nlc.html','tests.html','engine.html','demo.html']){if(!fs.existsSync(f)) throw new Error('Missing '+f);} for(const f of fs.readdirSync('.').filter(x=>x.endsWith('.js')||x.endsWith('.mjs'))){cp.execFileSync(process.execPath,['--check',f],{stdio:'inherit'});} console.log('Static flat-root build verified');\"",
+    "lint": "node -e \"const fs=require('fs'),cp=require('child_process'); for(const f of fs.readdirSync('.').filter(x=>x.endsWith('.js')||x.endsWith('.mjs'))){cp.execFileSync(process.execPath,['--check',f],{stdio:'inherit'});} console.log('Lint passed');\""
+  }
+}
